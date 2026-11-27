@@ -1,0 +1,17 @@
+#!/bin/bash
+#SBATCH --job-name=viz_bev
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:nvidia_rtx_pro_6000_blackwell_server_edition:1
+#SBATCH --time=0-01:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
+set -u
+R=/users/gnakamot/wato
+cd $R/repo/wato-map2d
+export PYTHONPATH=$PWD CUDA_MPS_PIPE_DIRECTORY=/dev/shm/nvidia-mps
+export CUDA_MPS_LOG_DIRECTORY=/dev/shm/nvidia-log PYTHONUNBUFFERED=1
+CK=$R/runs/eve2d_v1/best.pth
+$R/envs/seg2d/bin/python viz_bev.py --frames $R/suite/frames \
+  --masks $R/suite/gt/masks,$R/frames_night/gt/masks \
+  --manifest $R/eve2d_all/manifest.json --ckpt "$CK" \
+  --out $R/viz --n 8 2>&1 | tail -12

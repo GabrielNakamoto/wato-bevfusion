@@ -1,0 +1,272 @@
+{
+  "base": {
+    "drivable_area": {
+      "iou_max": 0.317888386649638,
+      "best_thr": 0.02,
+      "iou_05": 0.17593212918803108,
+      "frames": 22
+    },
+    "ped_crossing": {
+      "iou_max": 0.004396482813749001,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 5
+    },
+    "divider": {
+      "iou_max": 0.046013438973021764,
+      "best_thr": 0.02,
+      "iou_05": 0.013901057181239414,
+      "frames": 22
+    },
+    "stop_line": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 1
+    },
+    "mIoU": 0.09207457710910219
+  },
+  "yaw_p5": {
+    "drivable_area": {
+      "iou_max": 0.3243926636757127,
+      "best_thr": 0.02,
+      "iou_05": 0.17479491929081767,
+      "frames": 22
+    },
+    "ped_crossing": {
+      "iou_max": 0.0030452988199467074,
+      "best_thr": 0.02,
+      "iou_05": 0.0004977600796416127,
+      "frames": 5
+    },
+    "divider": {
+      "iou_max": 0.04417711078476735,
+      "best_thr": 0.02,
+      "iou_05": 0.014428671165929718,
+      "frames": 22
+    },
+    "stop_line": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 1
+    },
+    "mIoU": 0.09290376832010667
+  },
+  "yaw_m5": {
+    "drivable_area": {
+      "iou_max": 0.31813588797286924,
+      "best_thr": 0.02,
+      "iou_05": 0.17522246849052234,
+      "frames": 22
+    },
+    "ped_crossing": {
+      "iou_max": 0.008526187576126675,
+      "best_thr": 0.02,
+      "iou_05": 0.0020502306509482316,
+      "frames": 5
+    },
+    "divider": {
+      "iou_max": 0.04636821820337978,
+      "best_thr": 0.02,
+      "iou_05": 0.014160445550420666,
+      "frames": 22
+    },
+    "stop_line": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 1
+    },
+    "mIoU": 0.09325757343809392
+  },
+  "z_p20": {
+    "drivable_area": {
+      "iou_max": 0.3183855139172348,
+      "best_thr": 0.02,
+      "iou_05": 0.1781060751150765,
+      "frames": 22
+    },
+    "ped_crossing": {
+      "iou_max": 0.0011976047904191617,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 5
+    },
+    "divider": {
+      "iou_max": 0.04544272136068034,
+      "best_thr": 0.02,
+      "iou_05": 0.014517901555902596,
+      "frames": 22
+    },
+    "stop_line": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 1
+    },
+    "mIoU": 0.09125646001708357
+  },
+  "z_m20": {
+    "drivable_area": {
+      "iou_max": 0.31890076415376806,
+      "best_thr": 0.02,
+      "iou_05": 0.17644961035530313,
+      "frames": 22
+    },
+    "ped_crossing": {
+      "iou_max": 0.00943040362127499,
+      "best_thr": 0.02,
+      "iou_05": 0.003067484662576687,
+      "frames": 5
+    },
+    "divider": {
+      "iou_max": 0.045741948231574785,
+      "best_thr": 0.02,
+      "iou_05": 0.012656758012076172,
+      "frames": 22
+    },
+    "stop_line": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 1
+    },
+    "mIoU": 0.09351827900165446
+  },
+  "range_30": {
+    "drivable_area": {
+      "iou_max": 0.3454387467973575,
+      "best_thr": 0.02,
+      "iou_05": 0.19338728031356683,
+      "frames": 22
+    },
+    "ped_crossing": {
+      "iou_max": 0.004407051282051282,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 5
+    },
+    "divider": {
+      "iou_max": 0.05130037153472421,
+      "best_thr": 0.02,
+      "iou_05": 0.016700259141952202,
+      "frames": 22
+    },
+    "stop_line": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 1
+    },
+    "mIoU": 0.10028654240353324
+  },
+  "dens_50": {
+    "drivable_area": {
+      "iou_max": 0.3057701456695589,
+      "best_thr": 0.02,
+      "iou_05": 0.16399394646229035,
+      "frames": 22
+    },
+    "ped_crossing": {
+      "iou_max": 0.0074503311258278145,
+      "best_thr": 0.02,
+      "iou_05": 0.002098635886673662,
+      "frames": 5
+    },
+    "divider": {
+      "iou_max": 0.04676878065570949,
+      "best_thr": 0.02,
+      "iou_05": 0.014265831593597773,
+      "frames": 22
+    },
+    "stop_line": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 1
+    },
+    "mIoU": 0.08999731436277406
+  },
+  "no_intensity": {
+    "drivable_area": {
+      "iou_max": 0.3256636728200709,
+      "best_thr": 0.02,
+      "iou_05": 0.19386226625903963,
+      "frames": 22
+    },
+    "ped_crossing": {
+      "iou_max": 0.006095083299471759,
+      "best_thr": 0.02,
+      "iou_05": 0.0015600624024961,
+      "frames": 5
+    },
+    "divider": {
+      "iou_max": 0.046641908478630326,
+      "best_thr": 0.02,
+      "iou_05": 0.015333939118582463,
+      "frames": 22
+    },
+    "stop_line": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 1
+    },
+    "mIoU": 0.09460016614954325
+  },
+  "no_lidar": {
+    "drivable_area": {
+      "iou_max": 0.3625094685014518,
+      "best_thr": 0.02,
+      "iou_05": 0.24253865314274173,
+      "frames": 22
+    },
+    "ped_crossing": {
+      "iou_max": 0.03054989816700611,
+      "best_thr": 0.02,
+      "iou_05": 0.022157996146435453,
+      "frames": 5
+    },
+    "divider": {
+      "iou_max": 0.05100099424320907,
+      "best_thr": 0.02,
+      "iou_05": 0.019833260201842912,
+      "frames": 22
+    },
+    "stop_line": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 1
+    },
+    "mIoU": 0.11101509022791675
+  },
+  "flip_y": {
+    "drivable_area": {
+      "iou_max": 0.3248017749648631,
+      "best_thr": 0.02,
+      "iou_05": 0.14933313301145248,
+      "frames": 22
+    },
+    "ped_crossing": {
+      "iou_max": 0.0029411764705882353,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 5
+    },
+    "divider": {
+      "iou_max": 0.04568480519177347,
+      "best_thr": 0.02,
+      "iou_05": 0.017113519680547633,
+      "frames": 22
+    },
+    "stop_line": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 1
+    },
+    "mIoU": 0.0933569391568062
+  }
+}

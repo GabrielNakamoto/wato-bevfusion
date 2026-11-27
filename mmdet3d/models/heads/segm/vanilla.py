@@ -100,7 +100,33 @@ class BEVGridTransform(nn.Module):
         return x
 
 
+
+def _lovasz_grad(gt_sorted):
+    p = len(gt_sorted)
+    gts = gt_sorted.sum()
+    inter = gts - gt_sorted.float().cumsum(0)
+    union = gts + (1 - gt_sorted).float().cumsum(0)
+    jac = 1.0 - inter / union.clamp(min=1e-9)
+    if p > 1:
+        jac[1:p] = jac[1:p] - jac[0:-1]
+    return jac
+
+
+def lovasz_hinge(logits, labels):
+    """Binary Lovasz-Softmax (Berman et al.): directly optimises IoU."""
+    logits = logits.reshape(-1)
+    labels = labels.reshape(-1)
+    if labels.numel() == 0:
+        return logits.sum() * 0.0
+    signs = 2.0 * labels.float() - 1.0
+    errors = 1.0 - logits * signs
+    errors_sorted, perm = torch.sort(errors, dim=0, descending=True)
+    grad = _lovasz_grad(labels[perm])
+    return torch.dot(torch.nn.functional.elu(errors_sorted) + 1.0, grad)
+
+
 @HEADS.register_module()
+
 class BEVSegmentationHead(nn.Module):
     """Binary per-class BEV map head.
 
@@ -209,6 +235,9 @@ class BEVSegmentationHead(nn.Module):
         target = target.to(dtype=logit.dtype)
         if self.loss == "xent":
             raw = sigmoid_xent_loss(logit, target, reduction="none")
+        elif self.loss == "lovasz":
+            loss = lovasz_hinge(logit, target)
+            return loss
         elif self.loss == "focal":
             raw = sigmoid_focal_loss(
                 logit, target, alpha=self.alpha, gamma=self.gamma, reduction="none"

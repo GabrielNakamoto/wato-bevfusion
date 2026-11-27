@@ -1,0 +1,25 @@
+#!/bin/bash
+#SBATCH --job-name=class_parity
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:nvidia_rtx_pro_6000_blackwell_server_edition:1
+#SBATCH --time=0-03:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48G
+set -u
+D=/users/gnakamot/wato/suite/gt
+CFG=configs/dualhead/eval_suite.yaml
+if [ -f /users/gnakamot/wato/suite2/gt/manifest.json ]; then
+  D=/users/gnakamot/wato/suite2/gt; CFG=configs/dualhead/eval_suite2.yaml
+  echo "using suite2"
+else
+  echo "NOTE: suite2 not staged, using the pose-buggy suite (shape-only)"
+fi
+cd /users/gnakamot/wato/repo/wato-bevfusion
+export PYTHONPATH=$PWD PATH=/users/gnakamot/wato/envs/bf/bin:$PATH
+export CUDA_MPS_PIPE_DIRECTORY=/dev/shm/nvidia-mps CUDA_MPS_LOG_DIRECTORY=/dev/shm/nvidia-log
+python eval_ablate.py --cfg "$CFG" \
+  --ckpt /users/gnakamot/wato/runs/a5_full_20261114_2243/epoch_22.pth \
+  --sessions kingst,ring \
+  --classes drivable_area,ped_crossing,walkway,divider,carpark_area,stop_line \
+  --variants base,no_lidar,range_10 \
+  --out /users/gnakamot/wato/ablate_classparity.json

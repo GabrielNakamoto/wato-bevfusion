@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --job-name=stage4_bev
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:nvidia_rtx_pro_6000_blackwell_server_edition:1
+#SBATCH --time=0-03:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48G
+# The experiment: does the LiDAR ground surface beat a flat plane for the BEV warp?
+set -u
+R=/users/gnakamot/wato
+cd $R/repo/wato-map2d
+export PYTHONPATH=$PWD CUDA_MPS_PIPE_DIRECTORY=/dev/shm/nvidia-mps
+export CUDA_MPS_LOG_DIRECTORY=/dev/shm/nvidia-log PYTHONUNBUFFERED=1
+PY=$R/envs/seg2d/bin/python
+CK=$R/runs/eve2d_v1/best.pth
+[ -f "$CK" ] || CK=$R/runs/seg2d_ade20k_v2/best.pth
+echo "model: $CK"
+$PY stage4_bev.py --frames $R/suite/frames --masks $R/suite/gt/masks,$R/frames_night/gt/masks \
+  --manifest $R/eve2d_all/manifest.json --ckpt "$CK" \
+  --out $R/runs/stage4 --modes flat,dem,zero --limit 0 2>&1 | tail -25

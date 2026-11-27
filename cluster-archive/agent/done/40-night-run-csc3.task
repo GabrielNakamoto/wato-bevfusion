@@ -1,0 +1,51 @@
+#!/bin/bash
+#SBATCH --job-name=night_csc3
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:nvidia_rtx_pro_6000_blackwell_server_edition:1
+#SBATCH --time=0-08:00:00
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=48G
+# Night ring-road run on csc3: no rclone needed, the folders are public so the
+# bags are streamed over HTTP ranges with a plain file id.
+set -u
+R=/users/gnakamot/wato
+F=$R/frames_night
+PY=$R/envs/seg2d/bin/python
+export PYTHONPATH=$R/bin:$R/repo/wato-bevfusion
+mkdir -p $F
+declare -A IDS=(
+  [night0_0]=1p3X0qT__cucluWNodOJmeKckEs6B_bDA
+  [night0_1]=1a216f2Lu3qaa_7uEewAX0hIgKBeUxdxO
+  [night0_2]=1ghlUb9Le3kYXUSuG63i739qyuqjnKvIQ
+  [night0_3]=1MJFgbyritYPB4ODEZ_Xhy301Ailz7Mjn
+)
+for tag in night0_0 night0_1 night0_2 night0_3; do
+  echo "=== $tag $(date -u +%H:%M:%S)"
+  mkdir -p "$F/$tag"
+  $PY $R/bin/extract_sweeps.py --drive-id "${IDS[$tag]}" --out "$F/$tag" \
+      --sweeps 10 --every 8 --single-only 2>&1 | tail -2
+done
+nf=$(find $F -name "frame_*.npz" | wc -l)
+echo "frames extracted: $nf"
+if [ "$nf" -eq 0 ]; then echo "EXTRACTION PRODUCED 0 FRAMES - aborting"; exit 1; fi
+echo "=== masks $(date -u +%H:%M:%S)"
+A=""; for d in $F/*/; do A="$A --input night=$d"; done
+$PY $R/repo/wato-bevfusion/assemble_dataset.py \
+  --map $R/maps/ring_road_current.osm --map $R/maps/roads_around_campus.osm \
+  $A --out $F/gt --min-coverage 0.05 2>&1 | tail -12
+$PY - <<'PY'
+import json, pathlib
+mp = pathlib.Path("/users/gnakamot/wato/frames_night/gt/manifest.json")
+if mp.exists():
+    recs = json.loads(mp.read_text())
+    for r in recs:
+        fp = pathlib.Path(r["frame_path"]); cal = fp.parent / "calib.npz"
+        if cal.exists(): r["calib_path"] = str(cal)
+    mp.write_text(json.dumps(recs, indent=2))
+    xs = {(round(r["utm"][0]), round(r["utm"][1])) for r in recs}
+    print(f"{len(recs)} night frames, {len(xs)} unique positions")
+PY
+echo "=== stage2 $(date -u +%H:%M:%S)"
+$PY $R/repo/wato-map2d/stage2_labels.py --frames $F --masks $F/gt/masks \
+  --manifest $F/gt/manifest.json --out $R/eve2d_night --downscale 4 --overlay 3 2>&1 | tail -4
+echo NIGHT_CSC3_DONE

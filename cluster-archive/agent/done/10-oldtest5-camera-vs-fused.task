@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=oldt5_camvsfused
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:nvidia_rtx_pro_6000_blackwell_server_edition:1
+#SBATCH --time=0-03:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48G
+# Is "camera-only beats fused" specific to the new VLS-128, or general to EVE?
+set -u
+cd /users/gnakamot/wato/repo/wato-bevfusion
+export PYTHONPATH=$PWD PATH=/users/gnakamot/wato/envs/bf/bin:$PATH
+export CUDA_MPS_PIPE_DIRECTORY=/dev/shm/nvidia-mps CUDA_MPS_LOG_DIRECTORY=/dev/shm/nvidia-log
+python eval_ablate.py --cfg configs/dualhead/eval_oldlidar.yaml \
+  --ckpt /users/gnakamot/wato/runs/a5_full_20261114_2243/epoch_22.pth \
+  --sessions test5 --variants base,no_lidar,range_10,range_30,range_60 \
+  --out /users/gnakamot/wato/ablate_oldtest5.json

@@ -127,8 +127,15 @@ def main():
     det = {}
     if any("boxes_3d" in result for result in results[:1]):
         try:
-            det = dataset.evaluate(results, metric="bbox")
-            det = {k: v for k, v in det.items() if isinstance(v, (int, float))}
+            det_metrics = dataset.evaluate(results, metric="bbox")
+            # NuScenesDataset.evaluate() also re-runs evaluate_map() when the
+            # results carry masks_bev, so keep only the detection keys here.
+            det = {
+                k: v
+                for k, v in det_metrics.items()
+                if k.startswith("object/") and isinstance(v, (int, float))
+            }
+            metrics.update(det)
         except Exception as exc:  # noqa: BLE001
             warnings.warn(f"bbox eval failed: {exc}")
 
@@ -149,6 +156,10 @@ def main():
             "per_class": table,
         },
         "det": det,
+        "det_summary": {
+            "mAP": det.get("object/map"),
+            "NDS": det.get("object/nds"),
+        },
         "raw_metrics": metrics,
     }
 
@@ -158,7 +169,7 @@ def main():
 
     print(json.dumps({k: summary["map"][k] for k in ("miou_max", "miou_at_0.5")}, indent=2))
     if det:
-        print(json.dumps({k: det[k] for k in det if k in ("bbox_mAP", "nds", "bbox_mAP_50")}, indent=2))
+        print(json.dumps(summary["det_summary"], indent=2))
 
 
 if __name__ == "__main__":

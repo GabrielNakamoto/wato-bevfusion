@@ -1,0 +1,23 @@
+#!/bin/bash
+#SBATCH --job-name=eve2d_v2
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:nvidia_rtx_pro_6000_blackwell_server_edition:1
+#SBATCH --time=0-02:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48G
+set -u
+R=/users/gnakamot/wato
+cd $R/repo/wato-map2d
+export PYTHONPATH=$PWD CUDA_MPS_PIPE_DIRECTORY=/dev/shm/nvidia-mps
+export CUDA_MPS_LOG_DIRECTORY=/dev/shm/nvidia-log PYTHONUNBUFFERED=1
+PY=$R/envs/seg2d/bin/python
+INIT=$R/runs/seg2d_ade20k_acdc/best.pth
+[ -f "$INIT" ] || INIT=$R/runs/seg2d_ade20k_v2/best.pth
+echo "init: $INIT"
+$PY train_eve2d.py --frames $R/suite/frames --labels $R/eve2d_all \
+  --manifest $R/eve2d_all/manifest.json --init "$INIT" \
+  --out $R/runs/eve2d_v2 --epochs 20 --batch 16 --lr 8e-5 2>&1 | tail -30
+$PY viz_bev.py --frames $R/suite/frames \
+  --masks $R/suite/gt/masks,$R/frames_night/gt/masks \
+  --manifest $R/eve2d_all/manifest.json --ckpt $R/runs/eve2d_v2/best.pth \
+  --out $R/viz_v2 --n 8 2>&1 | tail -4

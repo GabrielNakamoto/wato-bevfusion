@@ -1,0 +1,17 @@
+#!/bin/bash
+#SBATCH --job-name=seg2d_ade
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:nvidia_rtx_pro_6000_blackwell_server_edition:1
+#SBATCH --time=0-10:00:00
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=48G
+# Stage 1: 2D segmentation branch pretrained on public data (ADE20K).
+set -u
+cd /users/gnakamot/wato/repo/wato-map2d
+export PYTHONPATH=$PWD CUDA_MPS_PIPE_DIRECTORY=/dev/shm/nvidia-mps
+export CUDA_MPS_LOG_DIRECTORY=/dev/shm/nvidia-log PYTHONUNBUFFERED=1
+/users/gnakamot/wato/envs/seg2d/bin/python train_2d.py \
+  --data /users/gnakamot/wato/data/ade20k/ADEChallengeData2016 \
+  --out /users/gnakamot/wato/runs/seg2d_ade20k \
+  --arch mit_b0 --size 512 --epochs 12 --batch 24 --lr 6e-5 --workers 12 \
+  --val-limit 80

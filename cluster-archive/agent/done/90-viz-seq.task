@@ -1,0 +1,32 @@
+#!/bin/bash
+#SBATCH --job-name=viz_seq
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:nvidia_rtx_pro_6000_blackwell_server_edition:1
+#SBATCH --time=0-02:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
+set -u
+R=/users/gnakamot/wato
+cd $R/repo/wato-map2d
+export PYTHONPATH=$PWD CUDA_MPS_PIPE_DIRECTORY=/dev/shm/nvidia-mps
+export CUDA_MPS_LOG_DIRECTORY=/dev/shm/nvidia-log PYTHONUNBUFFERED=1
+for i in $(seq 1 40); do
+  grep -q CLIPS_DONE $R/csc2_clips.log 2>/dev/null && break
+  echo "waiting for clips ($i)"; sleep 60
+done
+CK=$R/runs/eve2d_v2/best.pth
+[ -f "$CK" ] || CK=$R/runs/eve2d_v1/best.pth
+mkdir -p $R/video
+for sess in clip_night clip_day clip_king; do
+  [ -d "$R/clips/$sess" ] || continue
+  n=$(ls $R/clips/$sess/frame_*.npz 2>/dev/null | wc -l)
+  echo "=== $sess ($n frames)"
+  $R/envs/seg2d/bin/python viz_seq.py --frames $R/clips \
+    --masks $R/clips/gt/masks --manifest $R/clips/gt/manifest.json \
+    --ckpt "$CK" --session $sess --out $R/video/$sess 2>&1 | tail -3
+  ls $R/video/$sess/panel_*.png >/dev/null 2>&1 && \
+    /usr/bin/ffmpeg -y -loglevel error -framerate 15 -i $R/video/$sess/panel_%04d.png \
+      -c:v libx264 -pix_fmt yuv420p -crf 20 $R/video/$sess.mp4 && \
+    ls -lh $R/video/$sess.mp4
+done
+echo VIZ_SEQ_DONE

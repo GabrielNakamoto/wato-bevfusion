@@ -1,0 +1,22 @@
+#!/bin/bash
+#SBATCH --job-name=seg2d_acdc
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:nvidia_rtx_pro_6000_blackwell_server_edition:1
+#SBATCH --time=0-08:00:00
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=48G
+# Stage 1b: continue from the ADE20K checkpoint on ADE20K + ACDC (fog/night/rain/snow).
+set -u
+cd /users/gnakamot/wato/repo/wato-map2d
+export PYTHONPATH=$PWD CUDA_MPS_PIPE_DIRECTORY=/dev/shm/nvidia-mps
+export CUDA_MPS_LOG_DIRECTORY=/dev/shm/nvidia-log PYTHONUNBUFFERED=1
+if [ ! -d /users/gnakamot/wato/data/acdc/rgb_anon ]; then
+  echo "ACDC rgb_anon not staged yet - nothing to do"; exit 0
+fi
+/users/gnakamot/wato/envs/seg2d/bin/python train_2d.py \
+  --data /users/gnakamot/wato/data/ade20k/ADEChallengeData2016 \
+  --acdc /users/gnakamot/wato/data/acdc --acdc-ratio 0.6 \
+  --init /users/gnakamot/wato/runs/seg2d_ade20k_v2/best.pth \
+  --out /users/gnakamot/wato/runs/seg2d_ade20k_acdc \
+  --arch mit_b0 --size 512 --epochs 10 --batch 24 --lr 3e-5 --workers 12 \
+  --val-limit 120

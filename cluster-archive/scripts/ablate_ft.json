@@ -1,0 +1,44 @@
+{
+  "base": {
+    "drivable_area": {
+      "iou_max": 0.4215872223608685,
+      "best_thr": 0.02,
+      "iou_05": 0.18005842426325286,
+      "frames": 105
+    },
+    "ped_crossing": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 21
+    },
+    "divider": {
+      "iou_max": 0.05080176324027343,
+      "best_thr": 0.22,
+      "iou_05": 0.020479771693236178,
+      "frames": 105
+    },
+    "mIoU": 0.15746299520038062
+  },
+  "no_lidar": {
+    "drivable_area": {
+      "iou_max": 0.421589008275104,
+      "best_thr": 0.04,
+      "iou_05": 0.11168494853855378,
+      "frames": 105
+    },
+    "ped_crossing": {
+      "iou_max": 0.0,
+      "best_thr": 0.02,
+      "iou_05": 0.0,
+      "frames": 21
+    },
+    "divider": {
+      "iou_max": 0.05519509818076812,
+      "best_thr": 0.19999999999999998,
+      "iou_05": 0.01346717376395037,
+      "frames": 105
+    },
+    "mIoU": 0.1589280354852907
+  }
+}

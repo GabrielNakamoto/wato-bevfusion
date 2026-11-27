@@ -1,0 +1,696 @@
+/users/gnakamot/wato/repo/wato-bevfusion/mmdet3d/ops/spconv/functional.py:24: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.half)
+/users/gnakamot/wato/repo/wato-bevfusion/mmdet3d/ops/spconv/functional.py:34: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+/users/gnakamot/wato/repo/wato-bevfusion/mmdet3d/ops/spconv/functional.py:46: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.half)
+/users/gnakamot/wato/repo/wato-bevfusion/mmdet3d/ops/spconv/functional.py:62: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+/users/gnakamot/wato/repo/wato-bevfusion/mmdet3d/ops/spconv/functional.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.half)
+/users/gnakamot/wato/repo/wato-bevfusion/mmdet3d/ops/spconv/functional.py:90: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+/users/gnakamot/wato/repo/wato-bevfusion/mmdet3d/ops/spconv/functional.py:102: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.half)
+/users/gnakamot/wato/repo/wato-bevfusion/mmdet3d/ops/spconv/functional.py:111: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+/users/gnakamot/wato/repo/wato-bevfusion/mmdet3d/models/vtransforms/aware_bevdepth.py:69: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(False)
+2026-11-20 16:21:57,743 - mmcv - INFO - initialize ResNet with init_cfg [{'type': 'Kaiming', 'layer': 'Conv2d'}, {'type': 'Constant', 'val': 1, 'layer': ['_BatchNorm', 'GroupNorm']}]
+2026-11-20 16:21:57,891 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,892 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,893 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,893 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,894 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,894 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,895 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,896 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,897 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,898 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,898 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,899 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,900 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,902 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,903 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,905 - mmcv - INFO - initialize Bottleneck with init_cfg {'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+conv1.weight - torch.Size([64, 3, 7, 7]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+bn1.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+bn1.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.conv1.weight - torch.Size([64, 64, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.bn1.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.bn1.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.conv2.weight - torch.Size([64, 64, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.bn2.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.bn2.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.conv3.weight - torch.Size([256, 64, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.bn3.weight - torch.Size([256]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.bn3.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.downsample.0.weight - torch.Size([256, 64, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.downsample.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.0.downsample.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.1.conv1.weight - torch.Size([64, 256, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.1.bn1.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.1.bn1.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.1.conv2.weight - torch.Size([64, 64, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,908 - mmcv - INFO - 
+layer1.1.bn2.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.1.bn2.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.1.conv3.weight - torch.Size([256, 64, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.1.bn3.weight - torch.Size([256]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.1.bn3.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.2.conv1.weight - torch.Size([64, 256, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.2.bn1.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.2.bn1.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.2.conv2.weight - torch.Size([64, 64, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.2.bn2.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.2.bn2.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.2.conv3.weight - torch.Size([256, 64, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.2.bn3.weight - torch.Size([256]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer1.2.bn3.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.conv1.weight - torch.Size([128, 256, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.bn1.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.bn1.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.conv2.weight - torch.Size([128, 128, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.bn2.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.bn2.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.conv3.weight - torch.Size([512, 128, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.bn3.weight - torch.Size([512]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.bn3.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.downsample.0.weight - torch.Size([512, 256, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.downsample.1.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.0.downsample.1.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.1.conv1.weight - torch.Size([128, 512, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.1.bn1.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.1.bn1.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.1.conv2.weight - torch.Size([128, 128, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.1.bn2.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.1.bn2.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.1.conv3.weight - torch.Size([512, 128, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.1.bn3.weight - torch.Size([512]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.1.bn3.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.2.conv1.weight - torch.Size([128, 512, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.2.bn1.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.2.bn1.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.2.conv2.weight - torch.Size([128, 128, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.2.bn2.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.2.bn2.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.2.conv3.weight - torch.Size([512, 128, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.2.bn3.weight - torch.Size([512]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.2.bn3.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.3.conv1.weight - torch.Size([128, 512, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.3.bn1.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.3.bn1.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.3.conv2.weight - torch.Size([128, 128, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.3.bn2.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.3.bn2.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.3.conv3.weight - torch.Size([512, 128, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.3.bn3.weight - torch.Size([512]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer2.3.bn3.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,909 - mmcv - INFO - 
+layer3.0.conv1.weight - torch.Size([256, 512, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.0.bn1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.0.bn1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.0.conv2.weight - torch.Size([256, 256, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.0.bn2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.0.bn2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.0.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.0.bn3.weight - torch.Size([1024]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.0.bn3.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.0.downsample.0.weight - torch.Size([1024, 512, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.0.downsample.1.weight - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.0.downsample.1.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.1.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.1.bn1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.1.bn1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.1.conv2.weight - torch.Size([256, 256, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.1.bn2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.1.bn2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.1.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.1.bn3.weight - torch.Size([1024]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.1.bn3.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.2.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.2.bn1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.2.bn1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.2.conv2.weight - torch.Size([256, 256, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.2.bn2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.2.bn2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.2.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.2.bn3.weight - torch.Size([1024]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.2.bn3.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.3.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.3.bn1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.3.bn1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.3.conv2.weight - torch.Size([256, 256, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.3.bn2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.3.bn2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.3.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.3.bn3.weight - torch.Size([1024]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.3.bn3.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.4.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.4.bn1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.4.bn1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.4.conv2.weight - torch.Size([256, 256, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.4.bn2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.4.bn2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.4.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.4.bn3.weight - torch.Size([1024]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.4.bn3.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.5.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.5.bn1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.5.bn1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.5.conv2.weight - torch.Size([256, 256, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.5.bn2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.5.bn2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.5.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.5.bn3.weight - torch.Size([1024]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer3.5.bn3.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,910 - mmcv - INFO - 
+layer4.0.conv1.weight - torch.Size([512, 1024, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.0.bn1.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.0.bn1.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.0.conv2.weight - torch.Size([512, 512, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.0.bn2.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.0.bn2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.0.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.0.bn3.weight - torch.Size([2048]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.0.bn3.bias - torch.Size([2048]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.0.downsample.0.weight - torch.Size([2048, 1024, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.0.downsample.1.weight - torch.Size([2048]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.0.downsample.1.bias - torch.Size([2048]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.1.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.1.bn1.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.1.bn1.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.1.conv2.weight - torch.Size([512, 512, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.1.bn2.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.1.bn2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.1.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.1.bn3.weight - torch.Size([2048]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.1.bn3.bias - torch.Size([2048]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.2.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.2.bn1.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.2.bn1.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.2.conv2.weight - torch.Size([512, 512, 3, 3]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.2.bn2.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.2.bn2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.2.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+KaimingInit: a=0, mode=fan_out, nonlinearity=relu, distribution =normal, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.2.bn3.weight - torch.Size([2048]): 
+ConstantInit: val=0, bias=0 
+ 
+2026-11-20 16:21:57,911 - mmcv - INFO - 
+layer4.2.bn3.bias - torch.Size([2048]): 
+The value is the same before and after calling `init_weights` of ResNet  
+ 
+/users/gnakamot/wato/repo/wato-bevfusion/mmdet3d/ops/spconv/structure.py:17: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:345.)
+  ret[slices] = updates.view(*output_shape)
+load checkpoint from local path: runs/run-7984145a-88c1168e/latest.pth
+[EveMapDataset] 233 frames (test) from /users/gnakamot/wato/map_dataset
+evaluating 233 frames on cuda:0
+  20/233 frames
+  40/233 frames
+  60/233 frames
+  80/233 frames
+  100/233 frames
+  120/233 frames
+  140/233 frames
+  160/233 frames
+  180/233 frames
+  200/233 frames
+  220/233 frames
+
+class            IoU@0.5 best_thr  IoU@best  frames
+drivable_area      0.215     0.14     0.436     233
+ped_crossing       0.010     0.02     0.038      99
+divider            0.019     0.22     0.054     233
+stop_line          0.000     0.02     0.000      48
+
+mIoU@max (4 supervised classes) = 0.1322
+  (nuScenes in-domain reference for these classes: drivable .735, ped .350, divider .319, stop_line .232)
